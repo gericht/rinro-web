@@ -92,17 +92,23 @@
   .tally tfoot th, .tally tfoot td { border-top: 1px solid var(--ink); }
   .tally tfoot td.qty { font-size: 30px; font-weight: 500; }
 
-  .phone {
-    border-radius: 44px;
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 2px rgba(15, 16, 18, .04), 0 40px 80px -40px rgba(15, 16, 18, .3);
+  /* iPhone frame around a full-screen screenshot (780×1695) */
+  .device { position: relative; flex: none; width: 260px; container-type: inline-size; }
+  .device img {
+    display: block; width: 100%; height: auto;
+    border: 3.4cqi solid #1d1d1f; border-radius: 17cqi;
     background: #f2f3f5;
+    box-shadow: 0 0 0 1px #bdbcb6, 0 40px 80px -40px rgba(15, 16, 18, .35);
   }
-  .hero .phone { position: relative; z-index: 1; margin-bottom: -140px; }
+  .device::after {
+    content: ""; position: absolute; top: 5.7cqi; left: 50%; transform: translateX(-50%);
+    width: 26.7cqi; height: 7.8cqi; border-radius: 4cqi; background: #000;
+  }
+  .hero .device { z-index: 1; width: 390px; margin-bottom: -140px; }
 
   /* sections */
   section { padding: 168px 0 0; }
-  .band { background: var(--panel); padding: 220px 0 0; }
+  .band { background: var(--panel); padding: 220px 0 120px; }
   .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; margin-bottom: 72px; }
   .head h2 { margin: 0; font-size: clamp(28px, 3.3vw, 40px); line-height: 1.42; font-weight: 300; }
   .head p { margin: 4px 0 0; color: var(--sub); max-width: 34em; }
@@ -113,7 +119,7 @@
   .step .n { font-size: 15px; color: var(--sub); }
   .step h3 { margin: 4px 0 10px; font-size: 21px; font-weight: 500; line-height: 1.5; }
   .step p { margin: 0 0 36px; color: var(--sub); font-size: 15px; }
-  .shot { margin-top: auto; height: 340px; overflow: hidden; border-radius: 16px 16px 0 0; border: 1px solid #e1e0db; border-bottom: 0; background: #f2f3f5; }
+  .shot { margin-top: auto; display: flex; justify-content: center; }
 
 
 
@@ -122,8 +128,7 @@
   .tile figcaption { padding: 32px 32px 28px; }
   .tile h3 { margin: 0 0 6px; font-size: 19px; font-weight: 500; line-height: 1.5; }
   .tile p { margin: 0; color: var(--sub); font-size: 15px; line-height: 1.75; }
-  .tile-shot { margin-top: auto; height: 320px; overflow: hidden; padding: 0 40px; }
-  .tile-shot img { border-radius: 14px 14px 0 0; border: 1px solid #e1e0db; border-bottom: 0; }
+  .tile-shot { margin-top: auto; display: flex; justify-content: center; padding: 8px 32px 48px; }
   .facts { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--line); }
   .facts li { padding: 22px 0; border-bottom: 1px solid var(--line); color: var(--sub); font-size: 15px; }
   .facts b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 2px; }
@@ -163,17 +168,16 @@
     .hero { padding-top: 64px; }
     .hero-body { grid-template-columns: 1fr; gap: 0; margin-top: 48px; }
     .release { margin-bottom: 64px; }
-    .hero .phone { width: 100%; max-width: 340px; margin: 0 auto -110px; }
+    .hero .device { width: 100%; max-width: 340px; margin: 0 auto -110px; }
     .head { grid-template-columns: 1fr; gap: 10px; }
     .tiles, .facts { grid-template-columns: 1fr; }
-    .tile-shot { height: 280px; padding: 0 24px; }
+    .tile-shot { padding: 8px 24px 40px; }
     .head { margin-bottom: 48px; }
     .steps { grid-template-columns: 1fr; }
     .step, .step + .step { padding: 32px 0 0; border-left: 0; }
     .step + .step { border-top: 1px solid var(--rule); margin-top: 56px; }
-    .shot { height: 300px; max-width: 420px; }
     section { padding-top: 112px; }
-    .band { padding: 170px 0 0; }
+    .band { padding: 170px 0 80px; }
     footer { margin-top: 112px; }
   }
   @media (max-width: 600px) {
@@ -226,7 +230,7 @@
           </table>
           <p class="release kp"><strong>iPhone・Android</strong>App Store・Google Play で<wbr>公開予定です。<wbr>無料で<wbr>ダウンロードできます。</p>
         </div>
-        <img class="phone" src="assets/screens/summary.webp" width="390" height="848" alt="3人分を合算した集計画面。商品ごとに実数・帳簿数・差が並び、金額合計 ¥53,880">
+        <div class="device"><img src="assets/screens/summary.webp" width="780" height="1695" alt="3人分を合算した集計画面。商品ごとに実数・帳簿数・差が並び、金額合計 ¥53,880"></div>
       </div>
     </div>
   </div>
@@ -242,19 +246,19 @@
           <span class="n num">1</span>
           <h3>それぞれのスマホで数える</h3>
           <p class="kp">まとめ役が<wbr>送る<wbr>招待ファイルを<wbr>開くと、<wbr>同じ<wbr>場所の<wbr>並んだ<wbr>棚卸が<wbr>できます。<wbr>手伝う人は<wbr>担当の<wbr>棚の<wbr>バーコードを<wbr>読むだけ。<wbr>無料版の<wbr>ままで<wbr>使えます。</p>
-          <div class="shot"><img src="assets/screens/history-top.webp" width="780" height="1043" alt="スキャン履歴。時刻、商品名、場所、数えた人、数量が新しい順に並ぶ" loading="lazy"></div>
+          <div class="shot"><div class="device"><img src="assets/screens/history.webp" width="780" height="1695" alt="スキャン履歴。時刻、商品名、場所、数えた人、数量が新しい順に並ぶ" loading="lazy"></div></div>
         </div>
         <div class="step">
           <span class="n num">2</span>
           <h3>終わったら、まとめ役に送る</h3>
           <p class="kp"><span class="nw">「まとめ役に送る」を</span><wbr>押して<wbr>名前を<wbr>入れると、<wbr>ファイルが<wbr>できます。<wbr>数え足した<wbr>ときは、<wbr>送り直せば<wbr>置き換わります。</p>
-          <div class="shot"><img src="assets/screens/team-card.webp" width="780" height="508" alt="手分けして数える。佐藤さん 167点、鈴木さん 60点を取り込んだ記録と、手伝う人を招待する・手伝う人の結果を取り込むの行" loading="lazy"></div>
+          <div class="shot"><div class="device"><img src="assets/screens/team.webp" width="780" height="1695" alt="棚卸の画面。場所ごとの点数の下の「手分けして数える」に、佐藤さん 167点、鈴木さん 60点を取り込んだ記録と、手伝う人を招待する・手伝う人の結果を取り込むの行" loading="lazy"></div></div>
         </div>
         <div class="step">
           <span class="n num">3</span>
           <h3>1台にまとめて、差を見る</h3>
           <p class="kp">まとめ役の<wbr>端末で<wbr>取り込むと、<wbr>場所ごと・<wbr>商品ごとに<wbr>足し合わされます。<wbr>帳簿と<wbr>合わない<wbr>商品も、<wbr>すぐに<wbr>わかります。</p>
-          <div class="shot"><img src="assets/screens/summary-diff.webp" width="780" height="922" alt="集計の差異あり。マスキングテープ 63/64、一筆箋 38/40、付箋 78/80" loading="lazy"></div>
+          <div class="shot"><div class="device"><img src="assets/screens/diff.webp" width="780" height="1695" alt="集計の差異あり。マスキングテープ 63/64、一筆箋 38/40、付箋 78/80" loading="lazy"></div></div>
         </div>
       </div>
     </div>
@@ -269,19 +273,19 @@
       <div class="tiles">
         <figure class="tile">
           <figcaption><h3>商品の一覧は Excel から</h3><p class="kp">今ある CSV&nbsp;を<wbr>そのまま<wbr>取り込めます。<wbr>どの<wbr>列が<wbr>何かは、<wbr>アプリが<wbr>見分けます。</p></figcaption>
-          <div class="tile-shot"><img src="assets/screens/csv-columns.webp" width="780" height="854" alt="CSV取り込みの列の指定。A列 JAN はバーコード、B列 品名は商品名、と自動で判定されている" loading="lazy"></div>
+          <div class="tile-shot"><div class="device"><img src="assets/screens/csv-columns.webp" width="780" height="1695" alt="CSV取り込みの列の指定。A列 JAN はバーコード、B列 品名は商品名、と自動で判定されている" loading="lazy"></div></div>
         </figure>
         <figure class="tile">
           <figcaption><h3>場所ごとに数える</h3><p class="kp">棚や<wbr>売り場ごとに<wbr>分けて<wbr>数えると、<wbr>場所ごとの<wbr>点数が<wbr>並びます。</p></figcaption>
-          <div class="tile-shot"><img src="assets/screens/locations.webp" width="780" height="677" alt="場所の一覧。店頭 棚A 111点、店頭 棚B 220点、レジ横 44点、バックヤード 43点" loading="lazy"></div>
+          <div class="tile-shot"><div class="device"><img src="assets/screens/locations.webp" width="780" height="1695" alt="場所の一覧。店頭 棚A 111点、店頭 棚B 220点、レジ横 44点、バックヤード 43点" loading="lazy"></div></div>
         </figure>
         <figure class="tile">
           <figcaption><h3>箱のまま数える</h3><p class="kp"><span class="nw">「1箱 = 12個」を</span><wbr>登録しておけば、<wbr>箱と<wbr>バラの<wbr>数を<wbr>入れるだけで<wbr>合計に<wbr>なります。</p></figcaption>
-          <div class="tile-shot"><img src="assets/screens/qty-sheet.webp" width="780" height="654" alt="数量の入力。4箱 × 12 + 3 = 51個" loading="lazy"></div>
+          <div class="tile-shot"><div class="device"><img src="assets/screens/quantity.webp" width="780" height="1695" alt="数量の入力。4箱 × 12 + 3 = 51個" loading="lazy"></div></div>
         </figure>
         <figure class="tile">
           <figcaption><h3>Excel で開ける CSV に</h3><p class="kp">Shift-JIS&nbsp;で<wbr>書き出すので<wbr>文字化けしません。<wbr>差がある<wbr>商品だけも<wbr>書き出せます。</p></figcaption>
-          <div class="tile-shot"><img src="assets/screens/export-card.webp" width="780" height="810" alt="書き出し。12月_定期棚卸_20261206.csv、8行、Shift-JIS" loading="lazy"></div>
+          <div class="tile-shot"><div class="device"><img src="assets/screens/export.webp" width="780" height="1695" alt="書き出し。12月_定期棚卸_20261206.csv、8行、Shift-JIS" loading="lazy"></div></div>
         </figure>
       </div>
       <ul class="facts">
