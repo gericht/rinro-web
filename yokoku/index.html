@@ -2,11 +2,24 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+  // RINRO のサイトで選んだ言語を引き継ぐ（共通の localStorage キー）。
+  (function () {
+    try {
+      if (localStorage.getItem("rinro-language") === "en") {
+        window.location.replace("index.en.html");
+      }
+    } catch (e) {}
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yokoku｜横方向のビジュアルバータイマー</title>
 <meta name="description" content="Yokokuは、残り時間を横方向のビジュアルバーで示すiPhone向けタイマーアプリです。バーは左端から減り、数字と同じ状態から描かれます。横画面専用、省電力優先。">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://rinro.jp/yokoku/">
+<link rel="alternate" hreflang="ja" href="https://rinro.jp/yokoku/">
+<link rel="alternate" hreflang="en" href="https://rinro.jp/yokoku/index.en.html">
+<link rel="alternate" hreflang="x-default" href="https://rinro.jp/yokoku/">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
@@ -51,7 +64,8 @@
   header.top {
     padding: 22px 0;
   }
-  header.top .wrap { display: flex; align-items: center; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lang { color: var(--secondary); font-size: 13px; }
   .home-link {
     color: var(--secondary);
     font-size: 13px;
@@ -175,6 +189,7 @@
   <header class="top">
     <div class="wrap">
       <a class="home-link" href="../">← RINRO</a>
+      <span class="lang">日本語 · <a href="index.en.html" onclick="try{localStorage.setItem('rinro-language','en')}catch(e){}">English</a></span>
     </div>
   </header>
 
@@ -223,6 +238,7 @@
       <nav>
         <a href="legal/privacy-policy/">プライバシーポリシー</a>
         <a href="legal/terms-of-service/">利用規約</a>
+        <a href="legal/specified-commercial-transaction-act/">特定商取引法に基づく表記</a>
         <a href="legal/contact/">お問い合わせ</a>
       </nav>
       <span class="copyright">© RINRO</span>

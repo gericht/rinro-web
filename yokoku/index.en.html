@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yokoku | A Horizontal Visual Bar Timer</title>
+<meta name="description" content="Yokoku is an iPhone timer that shows the time left as a horizontal visual bar. The bar drains from the left and is drawn from the same state as the numbers. Landscape only, built to save power.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://rinro.jp/yokoku/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://rinro.jp/yokoku/">
+<link rel="alternate" hreflang="en" href="https://rinro.jp/yokoku/index.en.html">
+<link rel="alternate" hreflang="x-default" href="https://rinro.jp/yokoku/">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yokoku | A Horizontal Visual Bar Timer">
+<meta property="og:description" content="An iPhone timer that shows the time left as a horizontal visual bar. The bar drains from the left and is drawn from the same state as the numbers.">
+<meta property="og:url" content="https://rinro.jp/yokoku/index.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rinro.jp/yokoku/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yokoku — see the time left as a horizontal bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yokoku | A Horizontal Visual Bar Timer">
+<meta name="twitter:description" content="An iPhone timer that shows the time left as a horizontal visual bar. The bar drains from the left and is drawn from the same state as the numbers.">
+<meta name="twitter:image" content="https://rinro.jp/yokoku/assets/og-image.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --text: #f5f5f5;
+    --secondary: #949494;
+    --accent: #5cccff;
+    --border: #262626;
+    --surface: #121212;
+    --ff: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    padding: 22px 0;
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lang { color: var(--secondary); font-size: 13px; }
+  .home-link {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .home-link:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 28px 0 64px; }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .app-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+  }
+  .eyebrow {
+    margin: 22px 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--secondary);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(40px, 6vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    margin: 18px 0 0;
+    font-size: 17px;
+    color: var(--secondary);
+    max-width: 30em;
+  }
+  .cta-row { margin-top: 30px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid var(--border);
+  }
+  .btn.disabled {
+    background: var(--surface);
+    color: var(--secondary);
+    opacity: 0.85;
+    cursor: default;
+    pointer-events: none;
+  }
+  .cta-note { font-size: 13px; color: var(--secondary); }
+
+  .hero-visual .home-shot {
+    width: 100%;
+    display: block;
+    aspect-ratio: 2622 / 1206;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+  }
+
+  section.features { padding: 20px 0 72px; border-top: 1px solid var(--border); }
+  .features .wrap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0;
+  }
+  .feature-card {
+    background: var(--bg);
+    padding: 32px;
+  }
+  .feature-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .feature-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--secondary);
+  }
+
+  footer.site {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 48px;
+  }
+  footer.site .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  footer.site nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer.site nav a, footer.site .rinro { color: var(--secondary); font-size: 13px; }
+  footer.site nav a:hover, footer.site .rinro:hover { color: var(--text); }
+  footer.site .copyright { font-size: 13px; color: var(--secondary); }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .features .wrap { grid-template-columns: 1fr; }
+  }
+</style>
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="home-link" href="../">← RINRO</a>
+      <span class="lang"><a href="./" onclick="try{localStorage.setItem('rinro-language','ja')}catch(e){}">日本語</a> · English</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <img class="app-icon" src="assets/icon.png" alt="">
+          <p class="eyebrow">iPhone · Visual Bar Timer</p>
+          <h1>Yokoku</h1>
+          <p class="lead">See the time left as a horizontal bar. Instead of reading numbers and doing the math, you can tell how much time is left at a glance from what remains of the bar. A timer made for landscape.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://apps.apple.com/app/apple-store/id6798636820?pt=128455553&ct=Yokoku%20LP&mt=8" rel="noopener noreferrer" aria-label="Download Yokoku on the App Store">Download on the App Store</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="home-shot" src="assets/home.png" alt="Yokoku on iPhone, showing the horizontal visual bar and the time left in a countdown.">
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap">
+        <div class="feature-card">
+          <h3>The bar drains from the left</h3>
+          <p>Just look at what’s left of the bar to see how much time remains, without reading numbers or doing the math.</p>
+        </div>
+        <div class="feature-card">
+          <h3>The numbers and the bar always match</h3>
+          <p>The time left and the visual bar are always drawn from the same state. Neither is worked out on its own, so they never drift apart.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Built to save power</h3>
+          <p>No redrawing every second and no constant animation. The display updates once, only at the moment something changes, so it’s easy on the battery even when left on for a long time.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Alerts even in the background</h3>
+          <p>When the app is in the background, local notifications still tell you when a phase changes and when time is up. Landscape only (either direction), with single timers and repeat timers that alternate work and break.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <nav>
+        <a href="legal/privacy-policy/index.en.html">Privacy Policy</a>
+        <a href="legal/terms-of-service/index.en.html">Terms of Service</a>
+        <a href="legal/specified-commercial-transaction-act/index.en.html">Legal Notice</a>
+        <a href="legal/contact/index.en.html">Contact</a>
+      </nav>
+      <span class="copyright">© RINRO</span>
+    </div>
+  </footer>
+</body>
+</html>
