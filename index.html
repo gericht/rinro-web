@@ -183,6 +183,33 @@
               </div>
             </div>
           </article>
+          <article class="app-card">
+            <div class="app-thumb">
+              <!-- Yosuga と同じく、言語で画像を切り替える（最初に 1 枚だけ読む。切り替えは main.js） -->
+              <img class="app-thumb-image" alt="" loading="lazy" decoding="async" data-thumb-base="assets/apps/gabu-chomp-thumbnail" data-i18n-attr="src:home.gabuChompThumbnail">
+              <script>
+                (function () {
+                  var langs = ["ja", "en"], stored = null;
+                  try { stored = localStorage.getItem("rinro-language"); } catch (e) {}
+                  var browser = (navigator.language || "").slice(0, 2);
+                  var lang = langs.indexOf(stored) > -1 ? stored : (langs.indexOf(browser) > -1 ? browser : "ja");
+                  var img = document.currentScript.previousElementSibling;
+                  img.src = img.dataset.thumbBase + (lang === "en" ? "-en" : "") + ".png";
+                })();
+              </script>
+              <noscript><img class="app-thumb-image" src="assets/apps/gabu-chomp-thumbnail.png" alt=""></noscript>
+            </div>
+            <div class="app-body">
+              <div class="app-icon app-icon-image" aria-hidden="true">
+                <img src="assets/apps/gabu-chomp-logo.png" alt="">
+              </div>
+              <h3 data-i18n="home.gabuChompName">GABU CHOMP!</h3>
+              <p class="muted" data-i18n="home.gabuChompDescription">宝箱に化けた魔物「ガブ」になって、金貨から家、最後はお城まで町ごと丸のみする、スマホ向けのドット絵アクションゲームです。</p>
+              <div class="button-row">
+                <a class="button primary" href="https://rinro.jp/gabu-chomp/" rel="noopener noreferrer" data-i18n="home.appPage">App page</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GABU CHOMP! | Eat the Whole Town in a Pixel-Art Action Game</title>
+<meta name="description" content="Become Gabu, a monster disguised as a treasure chest, and gobble coins, houses and finally the castle. A pixel-art action game for phones: 90 seconds a run, just drag to move.">
+<meta name="theme-color" content="#120f1a">
+<link rel="canonical" href="https://rinro.jp/gabu-chomp/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://rinro.jp/gabu-chomp/">
+<link rel="alternate" hreflang="en" href="https://rinro.jp/gabu-chomp/index.en.html">
+<link rel="alternate" hreflang="x-default" href="https://rinro.jp/gabu-chomp/">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GABU CHOMP! | Eat the Whole Town in a Pixel-Art Action Game">
+<meta property="og:description" content="Become Gabu, a hungry treasure-chest monster, and gobble the whole town, castle and all. A 90-second pixel-art action game.">
+<meta property="og:url" content="https://rinro.jp/gabu-chomp/index.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rinro.jp/gabu-chomp/assets/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GABU CHOMP! — Gobble the town, castle and all.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GABU CHOMP! | Eat the Whole Town in a Pixel-Art Action Game">
+<meta name="twitter:description" content="Become Gabu, a hungry treasure-chest monster, and gobble the whole town, castle and all. A 90-second pixel-art action game.">
+<meta name="twitter:image" content="https://rinro.jp/gabu-chomp/assets/og-image-en.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #120f1a;
+    --surface: #1f1a2b;
+    --text: #f4efe0;
+    --secondary: #a59bb9;
+    --accent: #f6cf57;
+    --purple: #9a5ad1;
+    --border: #2e2840;
+    --ff: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--ff); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 22px 0; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lang { color: var(--secondary); font-size: 13px; }
+  .home-link { color: var(--secondary); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+  .home-link:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 28px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr minmax(0, 320px); gap: 56px; align-items: center; }
+  .app-icon { width: 76px; height: 76px; border-radius: 20px; image-rendering: pixelated; }
+  .eyebrow { margin: 22px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--secondary); text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 56px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+  .sub { margin: 6px 0 0; font-size: 18px; font-weight: 700; color: var(--accent); }
+  .lead { margin: 18px 0 0; font-size: 17px; color: var(--secondary); max-width: 30em; }
+  .cta-row { margin-top: 30px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); }
+  .btn.disabled { background: var(--surface); color: var(--secondary); opacity: 0.85; cursor: default; pointer-events: none; }
+  .cta-note { margin: 14px 0 0; font-size: 13px; color: var(--secondary); }
+  .hero-visual img { width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--border); }
+  section.features { padding: 48px 0 72px; border-top: 1px solid var(--border); }
+  .features .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .feature-card { background: var(--bg); padding: 32px; }
+  .feature-card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+  .feature-card p { margin: 0; font-size: 14.5px; color: var(--secondary); }
+  section.gallery { padding: 0 0 72px; }
+  section.gallery h2 { margin: 0 0 20px; font-size: 18px; }
+  .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots img { width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; border: 1px solid var(--border); scroll-snap-align: start; }
+  footer.site { border-top: 1px solid var(--border); padding: 32px 0 48px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  footer.site nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer.site nav a { color: var(--secondary); font-size: 13px; }
+  footer.site nav a:hover { color: var(--text); }
+  footer.site .copyright { font-size: 13px; color: var(--secondary); }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; max-width: 280px; }
+    .features .grid { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+    .shots { grid-auto-columns: 62%; }
+  }
+</style>
+<script defer src="../assets/analytics.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="home-link" href="../index.html">← RINRO</a>
+      <span class="lang"><a href="./" onclick="try{localStorage.setItem('rinro-language','ja')}catch(e){}">日本語</a> · English</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <img class="app-icon" src="assets/icon.png" alt="">
+          <p class="eyebrow">Pixel-Art Action for Phones</p>
+          <h1>GABU CHOMP!</h1>
+          <p class="sub">Eat the whole town</p>
+          <p class="lead">Become Gabu, a monster disguised as a treasure chest, and gobble everything from coins and houses to the castle itself. The more you eat, the bigger you grow, in 90-second pixel-art runs.</p>
+          <div class="cta-row">
+            <span class="btn disabled" aria-disabled="true">Coming soon to Google Play</span>
+          </div>
+          <p class="cta-note">Free to play (contains in-app purchases and ads). The iPhone version is in preparation.</p>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/screens/en/01.png" width="540" height="960" alt="GABU CHOMP! gameplay: Gabu, a treasure-chest monster, gobbles coins and villagers in a desert town and grows bigger">
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="wrap">
+        <div class="grid">
+          <div class="feature-card">
+            <h3>Just drag to move</h3>
+            <p>Drag on the screen to move Gabu. Bright things are edible, dark things are still too big. The row at the top shows what you can eat next.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Seven towns, new every run</h3>
+            <p>Meadow Village, Desert Town, Swamp Village, Snow Capital, Harbor Town, Windy Valley and the Demon King’s Town. Each run lays the town out differently, with its own twist: quicksand, whirlpools, ice, fog, gusts and lava. Go all the way around and the towns return at dusk, then at night.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Castle boss fights</h3>
+            <p>Grow big enough and the castle wakes up and fires its cannons. Dash in and take bite after bite until it is gone. In the Demon King’s Town, the Demon King himself steps out once his castle is gone.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Lots to collect</h3>
+            <p>Upgrades for Gabu, relics found in castles, daily missions, 16 awards, a food book to fill and 6 outfits. Every town also has 3 stars and a best time to beat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <div class="shots">
+        <img src="assets/screens/en/01.png" width="540" height="960" alt="Gabu, a treasure-chest monster, gobbles coins and villagers in a desert town and grows bigger" loading="lazy" decoding="async">
+        <img src="assets/screens/en/02.png" width="540" height="960" alt="A grown Gabu, mouth open, squares up to an ice castle firing cannonballs" loading="lazy" decoding="async">
+        <img src="assets/screens/en/03.png" width="540" height="960" alt="Boss fight: the Demon King is dizzy after throwing fireballs and meteors, and Gabu moves in to bite" loading="lazy" decoding="async">
+        <img src="assets/screens/en/04.png" width="540" height="960" alt="Four towns side by side: desert quicksand, swamp whirlpools, snowy city and windy valley" loading="lazy" decoding="async">
+        <img src="assets/screens/en/05.png" width="540" height="960" alt="Choosing one of three new skills after growing bigger" loading="lazy" decoding="async">
+        <img src="assets/screens/en/06.png" width="540" height="960" alt="The daily 60-second eating challenge, with a score that climbs as Gabu eats" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <nav>
+        <a href="legal/privacy-policy/index.en.html">Privacy Policy</a>
+        <a href="legal/terms-of-service/index.en.html">Terms of Service</a>
+        <a href="legal/specified-commercial-transaction-act/index.en.html">Specified Commercial Transactions Act Disclosure</a>
+        <a href="legal/contact/index.en.html">Contact</a>
+      </nav>
+      <span class="copyright">© RINRO</span>
+    </div>
+  </footer>
+</body>
+</html>
