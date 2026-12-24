@@ -6,8 +6,8 @@
 <script>document.documentElement.classList.add('js-motion');</script>
 <title>Hinoto｜しごとログ</title>
 <link rel="canonical" href="https://rinro.jp/hinoto/">
-<meta name="description" content="Hinotoは、今日のタスク、見積時間、実績記録、報連相、振り返りを一つにつなげるiPhone/iPad向けアプリです。基本機能は無料で始められます。">
-<meta name="theme-color" content="#2f6b4f">
+<meta name="description" content="Hinotoは、今日のタスク、見積時間、実績記録、報連相、振り返りを一つにつなげるiPhone/iPad向けアプリです。すべての機能を無料で使えます。">
+<meta name="theme-color" content="#2457f5">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website">
@@ -24,24 +24,23 @@
 <meta name="twitter:description" content="朝に予定を立て、作業時間を記録し、終業時には報連相まで整理。今日のタスク・実績・振り返りをひとつにつなげるiPhone/iPad向けアプリ。">
 <meta name="twitter:image" content="https://rinro.jp/hinoto/assets/og-image.png">
 <style>
-  /* 本体アプリはライト固定（UIUserInterfaceStyle: Light / preferredColorScheme(.light)）。
-     製品と揃えるため、このLPもライト固定にしてダーク対応はしない。 */
+  /* 配色は3.0のアイコン（墨 #151a2d・青 #2457f5）に合わせる。LPはライトのみ。 */
   :root{
     color-scheme: light;
     --ff:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Helvetica Neue",Arial,sans-serif;
-    --green:#2f6b4f; --green2:#3f7d52; --greenD:#234f3a;
+    --accent:#2457f5; --accent2:#1f49cc; --accentD:#1a3db0;
     --orange:#e08a2b; --purple:#7c66d8; --purpleTx:#6b56c8;
-    --ink:#21261f; --sub:#6b7464; --line:rgba(40,60,40,.10);
-    --bg:#f6f7f3; --card:#ffffff; --hero:#f1f3ee;
-    --phoneBg:#15171a; --screen:#f1f3ee; --screenTx:#21261f; --pcard:#fff; --pline:#edf0e9; --psub:#8a9582;
+    --ink:#151a2d; --sub:#5e6577; --line:rgba(20,26,43,.10);
+    --bg:#f6f7fa; --card:#ffffff; --hero:#eceff6;
+    --phoneBg:#15171a; --screen:#f6f7fa; --screenTx:#151a2d; --pcard:#fff; --pline:#e8eaf0; --psub:#8b91a1;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
   html{scroll-behavior:smooth;}
   body{font-family:var(--ff);background:var(--bg);color:var(--ink);line-height:1.75;}
-  a{color:var(--green);text-decoration:none;}
+  a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--green2);}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent2);}
 
   /* ===== top bar ===== */
   header.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);}
@@ -50,26 +49,26 @@
   .brand .logo{width:28px;height:28px;border-radius:8px;object-fit:cover;display:block;}
   .bar nav{display:flex;align-items:center;gap:22px;font-size:14px;}
   .bar nav a{color:var(--sub);}
-  .bar nav .cta{background:var(--green);color:#fff;padding:8px 15px;border-radius:999px;font-weight:700;}
-  .bar nav .cta:hover{text-decoration:none;background:var(--greenD);}
+  .bar nav .cta{background:var(--accent);color:#fff;padding:8px 15px;border-radius:999px;font-weight:700;}
+  .bar nav .cta:hover{text-decoration:none;background:var(--accentD);}
   @media(max-width:640px){.bar nav a.lnk{display:none;}}
 
   /* ===== hero ===== */
   .hero{background:linear-gradient(180deg,var(--hero),var(--bg));padding:70px 0 40px;}
   .hero .wrap{display:grid;grid-template-columns:1fr minmax(300px,430px);gap:46px;align-items:center;}
   .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.18;font-weight:800;letter-spacing:.01em;margin:14px 0 16px;}
-  .hero h1 .accent{color:var(--green);}
+  .hero h1 .accent{color:var(--accent);}
   .hero p.lead{font-size:17px;color:var(--sub);max-width:30em;}
   .hero .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px;align-items:center;}
   .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;border-radius:999px;padding:13px 22px;font-size:15px;}
-  .btn.primary{background:var(--green);color:#fff;}
-  .btn.primary:hover{background:var(--greenD);text-decoration:none;}
+  .btn.primary{background:var(--accent);color:#fff;}
+  .btn.primary:hover{background:var(--accentD);text-decoration:none;}
   .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);}
-  .btn.ghost:hover{text-decoration:none;border-color:var(--green);}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--accent);}
   .hero .note{font-size:13px;color:var(--sub);margin-top:14px;}
   .hero .shot{display:flex;flex-direction:column;align-items:center;justify-content:center;}
   .hero .heroTags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;}
-  .hero .heroTags span{font-size:12px;font-weight:700;color:var(--green2);background:rgba(47,107,79,.08);border:1px solid var(--line);padding:5px 12px;border-radius:999px;}
+  .hero .heroTags span{font-size:12px;font-weight:700;color:var(--accent2);background:rgba(36,87,245,.08);border:1px solid var(--line);padding:5px 12px;border-radius:999px;}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;}
     .hero p.lead{margin-left:auto;margin-right:auto;} .hero .actions{justify-content:center;} .hero .shot{margin-top:8px;}}
 
@@ -91,8 +90,7 @@
   .feature p{color:var(--sub);font-size:16px;}
   .feature ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:11px;}
   .feature ul li{position:relative;padding-left:28px;color:var(--ink);font-size:15px;}
-  .feature ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);transform:rotate(-45deg);}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:4px 11px;border-radius:999px;background:rgba(124,102,216,.14);color:var(--purpleTx);}
+  .feature ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);}
   @media(max-width:840px){
     .feature,.feature:nth-child(even){grid-template-columns:1fr;text-align:center;gap:26px;}
     .feature:nth-child(even) .ftxt{order:0;}
@@ -104,7 +102,7 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;}
   .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px;}
   .step .k{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;font-weight:800;font-size:17px;color:#fff;}
-  .step.am .k{background:var(--orange);} .step.mid .k{background:var(--green);} .step.pm .k{background:var(--purple);}
+  .step.am .k{background:var(--orange);} .step.mid .k{background:var(--accent);} .step.pm .k{background:var(--purple);}
   .step h4{font-size:18px;font-weight:800;margin:15px 0 8px;}
   .step p{color:var(--sub);font-size:14.5px;}
   .step .tag{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.05em;}
@@ -129,7 +127,7 @@
   .faq details{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-bottom:12px;}
   .faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-size:16px;font-weight:800;color:var(--ink);position:relative;}
   .faq summary::-webkit-details-marker{display:none;}
-  .faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--green2);line-height:1;}
+  .faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--accent2);line-height:1;}
   .faq details[open] summary::after{content:"–";}
   .faq details[open] summary{border-bottom:1px solid var(--line);}
   .faq .ans{color:var(--sub);font-size:15px;padding:14px 0 20px;}
@@ -141,7 +139,7 @@
   .report .rtxt p{color:var(--sub);font-size:16px;}
   .report .rtxt ul{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:11px;}
   .report .rtxt ul li{position:relative;padding-left:28px;color:var(--ink);font-size:15px;}
-  .report .rtxt ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);transform:rotate(-45deg);}
+  .report .rtxt ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);}
   .report .actions{margin-top:24px;}
   @media(max-width:840px){.report .wrap{grid-template-columns:1fr;text-align:center;}
     .report .rtxt ul{align-items:flex-start;display:inline-flex;text-align:left;margin-inline:auto;}
@@ -151,10 +149,10 @@
   .cmp .cmpwrap{max-width:820px;margin:34px auto 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
   .cmptable{width:100%;border-collapse:collapse;background:var(--card);}
   .cmptable th,.cmptable td{padding:13px 12px;text-align:center;font-size:14px;border-top:1px solid var(--line);}
-  .cmptable thead th{background:rgba(47,107,79,.07);font-weight:800;border-top:none;font-size:13.5px;}
+  .cmptable thead th{background:rgba(36,87,245,.07);font-weight:800;border-top:none;font-size:13.5px;}
   .cmptable tbody th{text-align:left;font-weight:700;color:var(--ink);}
-  .cmptable .hi{background:rgba(47,107,79,.06);}
-  .cmptable thead .hi,.cmptable .s-o{color:var(--green);font-weight:800;}
+  .cmptable .hi{background:rgba(36,87,245,.06);}
+  .cmptable thead .hi,.cmptable .s-o{color:var(--accent);font-weight:800;}
   .cmptable .s-t{color:var(--orange);font-weight:700;}
   .cmptable .s-x{color:var(--psub);font-weight:700;}
   .cmptable .s-note{color:var(--sub);font-size:12.5px;}
@@ -169,16 +167,16 @@
     .cmptable td{display:flex;align-items:center;justify-content:space-between;text-align:right;border-top:1px solid var(--line);padding:11px 0;}
     .cmptable td::before{content:attr(data-l);color:var(--sub);font-weight:700;font-size:13px;text-align:left;}
     .cmptable td.hi{background:none;}
-    .cmptable td.hi::before{color:var(--green);}
+    .cmptable td.hi::before{color:var(--accent);}
   }
 
   /* trust */
   .trust .lead{color:var(--sub);font-size:16px;max-width:40em;margin:16px auto 0;text-align:center;}
   .titems{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px;}
   .titem{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:700;font-size:14.5px;color:var(--ink);}
-  .titem::before{content:"";width:13px;height:8px;border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);transform:rotate(-45deg);flex:none;}
+  .titem::before{content:"";width:13px;height:8px;border-left:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);flex:none;}
   .tlinks{text-align:center;margin-top:22px;font-size:14px;color:var(--sub);}
-  .tlinks a{color:var(--green);}
+  .tlinks a{color:var(--accent);}
 
   /* estimate（見積/実績） */
   .estimate .est-wrap{display:grid;grid-template-columns:1fr minmax(300px,410px);gap:52px;align-items:center;}
@@ -186,7 +184,7 @@
   .estimate .etxt p{color:var(--sub);font-size:16px;}
   .estimate .etxt ul{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:11px;}
   .estimate .etxt ul li{position:relative;padding-left:28px;color:var(--ink);font-size:15px;}
-  .estimate .etxt ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);transform:rotate(-45deg);}
+  .estimate .etxt ul li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:9px;border-left:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);}
   .estviz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 14px 34px rgba(31,41,51,.06);}
   .estviz .eh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;}
   .estviz .eh b{font-size:15px;font-weight:800;}
@@ -196,12 +194,12 @@
   .est-row .name{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:700;margin-bottom:8px;}
   .est-row .delta{font-size:12px;font-weight:800;}
   .est-row .delta.over{color:#c0392b;}   /* 見積超過（+）＝注意色の赤 */
-  .est-row .delta.under{color:#2f77b5;}  /* 見積内（−）＝実績の緑と被らない青 */
-  .estviz .bar{position:relative;height:8px;border-radius:999px;background:#eef0ea;margin-bottom:6px;overflow:hidden;}
+  .est-row .delta.under{color:#1f7a55;}  /* 見積内（−）＝実績の青と被らない緑 */
+  .estviz .bar{position:relative;height:8px;border-radius:999px;background:#eceef4;margin-bottom:6px;overflow:hidden;}
   .estviz .bar:last-child{margin-bottom:0;}
   .estviz .bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;display:block;}
-  .estviz .bar.est>i{background:#c7d0c0;}
-  .estviz .bar.act>i{background:var(--green);}  /* 実績バーは凡例どおり常に緑 */
+  .estviz .bar.est>i{background:#c5cbda;}
+  .estviz .bar.act>i{background:var(--accent);}  /* 実績バーは凡例どおり常に青 */
   .est-legend{display:flex;gap:18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);}
   .est-legend span{display:inline-flex;align-items:center;gap:6px;}
   .est-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;}
@@ -213,7 +211,7 @@
   .usecases{background:var(--hero);}
   .ucgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;}
   .uc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;}
-  .uc .role{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--green2);}
+  .uc .role{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--accent2);}
   .uc .role .ic{font-size:16px;}
   .uc h3{font-size:16.5px;font-weight:800;margin:10px 0 8px;}
   .uc p{color:var(--sub);font-size:14px;line-height:1.65;}
@@ -224,35 +222,27 @@
   .stickycta{display:none;}
   @media(max-width:640px){
     .stickycta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);}
-    .stickycta a{display:flex;align-items:center;justify-content:center;width:100%;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:14px;font-size:15px;}
+    .stickycta a{display:flex;align-items:center;justify-content:center;width:100%;background:var(--accent);color:#fff;font-weight:800;border-radius:999px;padding:14px;font-size:15px;}
     .stickycta a:hover{text-decoration:none;}
     body{padding-bottom:78px;}
   }
 
   /* pricing */
   .price{background:var(--hero);}
-  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px;margin:36px auto 0;align-items:stretch;}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;}
-  .plan.pro{border-color:var(--green);box-shadow:0 16px 38px rgba(47,107,79,.13);position:relative;}
-  .plan .ptag{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sub);}
-  .plan.pro .ptag{color:var(--green);}
-  .plan h3{font-size:24px;font-weight:800;margin:8px 0 4px;}
-  .plan .pmeta{font-size:13.5px;color:var(--sub);min-height:20px;}
-  .plan ul{list-style:none;margin:22px 0 26px;display:flex;flex-direction:column;gap:13px;flex:1;}
-  .plan ul li{position:relative;padding-left:26px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.55;}
-  .plan ul li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:8px;border-left:2.4px solid var(--green);border-bottom:2.4px solid var(--green);transform:rotate(-45deg);}
-  .plan ul li span{display:block;margin-top:2px;color:var(--sub);font-size:12px;font-weight:600;letter-spacing:.02em;}
-  .plan .btn{width:100%;justify-content:center;}
-  @media(max-width:720px){.plans{grid-template-columns:1fr;}}
-  .priceline{text-align:center;margin-top:22px;color:var(--sub);font-size:14px;}
+  .freebox{max-width:560px;margin:36px auto 0;background:var(--card);border:1px solid var(--accent);border-radius:20px;padding:30px 28px;box-shadow:0 16px 38px rgba(36,87,245,.12);}
+  .freebox .yen{font-size:40px;font-weight:800;line-height:1.2;text-align:center;}
+  .freebox ul{list-style:none;margin:22px 0 26px;display:flex;flex-direction:column;gap:12px;}
+  .freebox li{position:relative;padding-left:26px;font-size:14.5px;font-weight:700;line-height:1.55;}
+  .freebox li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:8px;border-left:2.4px solid var(--accent);border-bottom:2.4px solid var(--accent);transform:rotate(-45deg);}
+  .freebox .btn{width:100%;justify-content:center;}
 
   /* final cta */
   .final{text-align:center;}
-  .final .box{background:linear-gradient(150deg,var(--green2),var(--greenD));color:#fff;border-radius:26px;padding:54px 28px;}
+  .final .box{background:linear-gradient(150deg,var(--accent2),var(--accentD));color:#fff;border-radius:26px;padding:54px 28px;}
   .final h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin-bottom:12px;}
   .final p{opacity:.92;max-width:34em;margin:0 auto 26px;font-size:16px;}
-  .final .btn.white{background:#fff;color:var(--greenD);}
-  .final .btn.white:hover{text-decoration:none;background:#f0efe9;}
+  .final .btn.white{background:#fff;color:var(--accentD);}
+  .final .btn.white:hover{text-decoration:none;background:#eef1f8;}
   .final .fine{opacity:.82;font-size:13px;margin:16px auto 0;}
 
   /* footer */
@@ -280,16 +270,16 @@
 
   /* ================= motion（section 8 / prefers-reduced-motion 対応） ================= */
   .btn{transition:background .15s ease, border-color .15s ease;}
-  a:focus-visible,.btn:focus-visible,summary:focus-visible,.bar nav a:focus-visible,details:focus-within summary{outline:2px solid var(--green);outline-offset:3px;border-radius:6px;}
+  a:focus-visible,.btn:focus-visible,summary:focus-visible,.bar nav a:focus-visible,details:focus-within summary{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
   @media (prefers-reduced-motion: no-preference){
     /* CTAのhover/tapの動きも reduce では無効化する */
     .btn{transition:transform .12s ease, background .15s ease, border-color .15s ease;}
     .btn.primary:hover,.btn.white:hover,.bar nav .cta:hover{transform:translateY(-1px);}
     .btn:active{transform:scale(.98);}
     /* スクロールで一度だけフェードアップ（reveal-ready はJSが付与。JS不発時は常に表示） */
-    html.reveal-ready :is(.section-head,.problem .lead,.probs,.feature,.report .rtxt,.report .shot,.estimate .etxt,.estviz,.ucgrid .uc,.steps .step,.grid3 .mini,.cmpwrap,.cmpnote,.plans .plan,.trust .lead,.titems,.final .box){opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+    html.reveal-ready :is(.section-head,.problem .lead,.probs,.feature,.report .rtxt,.report .shot,.estimate .etxt,.estviz,.ucgrid .uc,.steps .step,.grid3 .mini,.cmpwrap,.cmpnote,.freebox,.trust .lead,.titems,.final .box){opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
     html.reveal-ready .is-in{opacity:1 !important;transform:none !important;}
-    html.reveal-ready .steps .step:nth-child(2),html.reveal-ready .grid3 .mini:nth-child(2),html.reveal-ready .plans .plan:nth-child(2),html.reveal-ready .ucgrid .uc:nth-child(2){transition-delay:.07s;}
+    html.reveal-ready .steps .step:nth-child(2),html.reveal-ready .grid3 .mini:nth-child(2),html.reveal-ready html.reveal-ready .ucgrid .uc:nth-child(2){transition-delay:.07s;}
     html.reveal-ready .steps .step:nth-child(3),html.reveal-ready .grid3 .mini:nth-child(3),html.reveal-ready .ucgrid .uc:nth-child(3){transition-delay:.14s;}
     html.reveal-ready .ucgrid .uc:nth-child(4){transition-delay:.21s;}
     /* ファーストビューは読み込み時に一度だけ */
@@ -339,20 +329,20 @@
         <a class="btn primary" href="https://apps.apple.com/app/apple-store/id6779030137?pt=128455553&ct=Hinoto%20LP&mt=8" aria-label="App StoreでHinotoを無料で入手">無料で今日の段取りを作る</a>
         <a class="btn ghost" href="#features">機能を見る</a>
       </div>
-      <p class="note">iOS / iPadOS対応 ・ 基本機能は無料 ・ iCloud同期対応</p>
+      <p class="note">iOS / iPadOS対応 ・ すべての機能が無料 ・ iCloud同期対応</p>
     </div>
     <div class="shot">
       <div class="herostack">
         <div class="device front">
           <picture>
             <source type="image/webp" srcset="assets/today.webp">
-            <img src="assets/today.png" width="1320" height="2868" alt="Hinoto『今日』の画面。タスク一覧、進捗、フォーカスタイマー、報連相タグを表示。" fetchpriority="high">
+            <img src="assets/today.png" width="921" height="2000" alt="Hinoto『今日』の画面。タスク一覧、進捗、フォーカスタイマー、報連相タグを表示。" fetchpriority="high">
           </picture>
         </div>
         <div class="device back">
           <picture>
             <source type="image/webp" srcset="assets/shutdown-04.webp">
-            <img src="assets/shutdown-04.png" width="1320" height="2868" alt="Hinoto『しめくくり』の画面。1日の振り返りと日報の作成を表示。" loading="lazy">
+            <img src="assets/shutdown-04.png" width="921" height="2000" alt="Hinoto『しめくくり』の画面。1日の振り返りと日報の作成を表示。" loading="lazy">
           </picture>
         </div>
       </div>
@@ -434,7 +424,7 @@
         </ul>
       </div>
       <div class="shot">
-        <div class="device"><picture><source type="image/webp" srcset="assets/today.webp"><img src="assets/today.png" width="1320" height="2868" alt="Hinoto『今日』の画面。チャンネル色分け、見積もり時間、報連相タグ、フォーカスタイマーを表示。" loading="lazy"></picture></div>
+        <div class="device"><picture><source type="image/webp" srcset="assets/today.webp"><img src="assets/today.png" width="921" height="2000" alt="Hinoto『今日』の画面。チャンネル色分け、見積もり時間、報連相タグ、フォーカスタイマーを表示。" loading="lazy"></picture></div>
         <p class="cap">朝、今日できる量を見積もる</p>
       </div>
     </div>
@@ -442,7 +432,6 @@
     <!-- Week -->
     <div class="feature">
       <div class="ftxt">
-        <span class="pill">PRO</span>
         <h3>週はゴールを決め、数字で振り返る</h3>
         <p>今週やり切ることを3つに絞り、週の終わりにはサマリー・前週比・時間配分で振り返り。前週の実値も併記されるので、作業量や時間の変化を感覚ではなく数字で見直せます。</p>
         <ul>
@@ -452,7 +441,7 @@
         </ul>
       </div>
       <div class="shot">
-        <div class="device"><picture><source type="image/webp" srcset="assets/week.webp"><img src="assets/week.png" width="1320" height="2868" alt="Hinoto『今週』の画面。今週のゴールと、サマリー・前週比・時間配分による週次の振り返りを表示。" loading="lazy"></picture></div>
+        <div class="device"><picture><source type="image/webp" srcset="assets/week.webp"><img src="assets/week.png" width="921" height="2000" alt="Hinoto『今週』の画面。今週のゴールと、サマリー・前週比・時間配分による週次の振り返りを表示。" loading="lazy"></picture></div>
         <p class="cap">今週のゴールと時間配分を振り返る</p>
       </div>
     </div>
@@ -460,7 +449,6 @@
     <!-- Month -->
     <div class="feature">
       <div class="ftxt">
-        <span class="pill">PRO</span>
         <h3>月のテーマと、達成カレンダー</h3>
         <p>今月どうありたいかをテーマにして掲げる。日々の完了率はヒートマップで色づき、「やり切った日」が一目でわかります。タップでその日の今日画面へ。</p>
         <ul>
@@ -470,7 +458,7 @@
         </ul>
       </div>
       <div class="shot">
-        <div class="device"><picture><source type="image/webp" srcset="assets/month.webp"><img src="assets/month.png" width="1320" height="2868" alt="Hinoto『今月』の画面。今月のテーマ、達成カレンダーのヒートマップ、完了率の推移グラフを表示。" loading="lazy"></picture></div>
+        <div class="device"><picture><source type="image/webp" srcset="assets/month.webp"><img src="assets/month.png" width="921" height="2000" alt="Hinoto『今月』の画面。今月のテーマ、達成カレンダーのヒートマップ、完了率の推移グラフを表示。" loading="lazy"></picture></div>
         <p class="cap">見積と実績の傾向を振り返る</p>
       </div>
     </div>
@@ -487,7 +475,7 @@
         </ul>
       </div>
       <div class="shot">
-        <div class="device"><picture><source type="image/webp" srcset="assets/shutdown-04.webp"><img src="assets/shutdown-04.png" width="1320" height="2868" alt="Hinoto『しめくくり』の画面。今日の振り返りの記入と、日報の共有を表示。" loading="lazy"></picture></div>
+        <div class="device"><picture><source type="image/webp" srcset="assets/shutdown-04.webp"><img src="assets/shutdown-04.png" width="921" height="2000" alt="Hinoto『しめくくり』の画面。今日の振り返りの記入と、日報の共有を表示。" loading="lazy"></picture></div>
         <p class="cap">完了・未完了・所感を、日報にまとめる</p>
       </div>
     </div>
@@ -539,7 +527,7 @@
       </div>
     </div>
     <div class="shot">
-      <div class="device"><picture><source type="image/webp" srcset="assets/shutdown-03.webp"><img src="assets/shutdown-03.png" width="1320" height="2868" alt="Hinoto『しめくくり』の報連相メモ画面。報告・連絡・相談をまとめ、共有できる。" loading="lazy"></picture></div>
+      <div class="device"><picture><source type="image/webp" srcset="assets/shutdown-03.webp"><img src="assets/shutdown-03.png" width="921" height="2000" alt="Hinoto『しめくくり』の報連相メモ画面。報告・連絡・相談をまとめ、共有できる。" loading="lazy"></picture></div>
       <p class="cap">報連相メモを、タグからまとめる</p>
     </div>
   </div>
@@ -555,7 +543,7 @@
       <ul>
         <li>見積時間と実績時間を、タスク単位で記録</li>
         <li>フォーカスタイマーで、実績は自動で残る</li>
-        <li>月次では見積と実績の推移をグラフで振り返る（Pro）</li>
+        <li>月次では見積と実績の推移をグラフで振り返る</li>
       </ul>
     </div>
     <div class="estviz" aria-hidden="true">
@@ -576,8 +564,8 @@
         <div class="bar act"><i style="width:28%"></i></div>
       </div>
       <div class="est-legend">
-        <span><i style="background:#c7d0c0"></i>見積</span>
-        <span><i style="background:#2f6b4f"></i>実績</span>
+        <span><i style="background:#c5cbda"></i>見積</span>
+        <span><i style="background:#2457f5"></i>実績</span>
       </div>
     </div>
   </div>
@@ -652,35 +640,21 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">料金</span>
-      <h2>無料で始めて、必要ならProへ。</h2>
-      <p>毎日のタスク管理と作業記録は、まず無料で。週次・月次の振り返りまで深めたくなったら、Proへ。</p>
+      <h2>すべての機能が、無料です。</h2>
     </div>
-    <div class="plans">
-      <div class="plan free">
-        <span class="ptag">無料</span>
-        <h3>¥0</h3>
-        <p class="pmeta">毎日の段取りと記録に</p>
-        <ul>
-          <li>今日のタスク管理・タイムブロック</li>
-          <li>フォーカスタイマー・ウィジェット</li>
-          <li>しめくくりで日報まで</li>
-          <li>iCloud同期</li>
-        </ul>
-        <a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6779030137?pt=128455553&ct=Hinoto%20LP&mt=8" aria-label="App StoreでHinotoを無料で入手">App Store で無料ではじめる</a>
-      </div>
-      <div class="plan pro">
-        <span class="ptag">Pro</span>
-        <h3>仕事の改善まで</h3>
-        <p class="pmeta">月額・年額・買い切りから選べる</p>
-        <ul>
-          <li>今週やり切ることを決め、週のサマリー・前週比・時間配分で振り返れる<span>週次ゴール・週次分析</span></li>
-          <li>月単位で、仕事の傾向を見直せる<span>月次テーマ・達成カレンダー・分析</span></li>
-          <li>見積と実績のズレを、次の計画へ活かせる<span>振り返り履歴・詳細分析</span></li>
-        </ul>
-        <a class="btn primary" href="https://apps.apple.com/app/apple-store/id6779030137?pt=128455553&ct=Hinoto%20LP&mt=8" aria-label="App StoreでHinotoを入手（Proはアプリ内から）">Proを試す</a>
-      </div>
+    <div class="freebox">
+      <p class="yen">¥0</p>
+      <ul>
+        <li>今日のタスク管理・タイムブロック</li>
+        <li>フォーカスタイマー・ウィジェット</li>
+        <li>しめくくりで日報まで</li>
+        <li>週次ゴール・週次分析</li>
+        <li>月次テーマ・達成カレンダー・分析</li>
+        <li>振り返り履歴・詳細分析</li>
+        <li>iCloud同期</li>
+      </ul>
+      <a class="btn primary" href="https://apps.apple.com/app/apple-store/id6779030137?pt=128455553&ct=Hinoto%20LP&mt=8" aria-label="App StoreでHinotoを無料で入手">App Store で無料ではじめる</a>
     </div>
-    <p class="priceline">無料機能はずっと無料。Pro はいつでも購入でき、どのプランでも使えるPro機能は同じです。</p>
   </div>
 </section>
 
@@ -696,7 +670,7 @@
       <span class="titem">iOS / iPadOS対応</span>
       <span class="titem">端末内保存に対応</span>
       <span class="titem">iCloud同期対応</span>
-      <span class="titem">基本機能は無料</span>
+      <span class="titem">すべての機能が無料</span>
     </div>
     <p class="tlinks"><a href="legal/privacy-policy/">プライバシーポリシー</a> ・ <a href="legal/terms-of-service/">利用規約</a> ・ <a href="legal/contact/">お問い合わせ</a> も明示しています。</p>
   </div>
@@ -711,7 +685,7 @@
     </div>
     <details>
       <summary>無料でどこまで使えますか？</summary>
-      <p class="ans">今日のタスク管理、見積もり、実績記録など、基本的な日次管理は無料で始められます。週次・月次の振り返りや詳細な分析を使いたい場合はProを検討できます。</p>
+      <p class="ans">すべての機能を無料で使えます。</p>
     </details>
     <details>
       <summary>普通のToDoアプリと何が違いますか？</summary>
@@ -743,7 +717,7 @@
       <h2>今日の段取りから、日報まで整えよう。</h2>
       <p>まずは今日のタスクを並べるところから。見積もり、実績、報連相、振り返りが自然につながれば、終業時の負担は少し軽くなります。</p>
       <a class="btn white" href="https://apps.apple.com/app/apple-store/id6779030137?pt=128455553&ct=Hinoto%20LP&mt=8" aria-label="App StoreでHinotoを無料で入手">App Store で無料ではじめる</a>
-      <p class="fine">基本機能は無料。必要になったらProへ。</p>
+      <p class="fine">すべての機能が無料です。</p>
     </div>
   </div>
 </section>
@@ -769,7 +743,7 @@
 (function(){
   try{
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sel = '.section-head,.problem .lead,.probs,.feature,.report .rtxt,.report .shot,.estimate .etxt,.estviz,.ucgrid .uc,.steps .step,.grid3 .mini,.cmpwrap,.cmpnote,.plans .plan,.trust .lead,.titems,.final .box';
+    var sel = '.section-head,.problem .lead,.probs,.feature,.report .rtxt,.report .shot,.estimate .etxt,.estviz,.ucgrid .uc,.steps .step,.grid3 .mini,.cmpwrap,.cmpnote,.freebox,.trust .lead,.titems,.final .box';
     var els = [].slice.call(document.querySelectorAll(sel));
     if(!els.length) return;
     document.documentElement.classList.add('reveal-ready');
