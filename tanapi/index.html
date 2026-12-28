@@ -79,7 +79,12 @@
   .lead { margin: 28px 0 0; max-width: 24em; font-size: clamp(20px, 2.5vw, 30px); line-height: 1.6; font-weight: 300; color: var(--sub); }
   .hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 96px; align-items: end; margin-top: 64px; }
   .hero-note { margin: 0 0 36px; max-width: 29em; color: var(--sub); }
-  .release { font-size: 14px; color: var(--sub); margin: 32px 0 160px; }
+  .release { font-size: 14px; color: var(--sub); margin: 32px 0 16px; }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 160px; }
+  .stores img { width: auto; }
+  .stores .appstore { height: 44px; }
+  /* Google のバッジ画像は周りに余白を含むので、見える大きさを合わせる */
+  .stores .googleplay { height: 57px; margin: -7px 0px -7px 0px; }
   .release strong { color: var(--ink); font-weight: 500; margin-right: .8em; }
 
   .tally { width: 100%; max-width: 520px; border-collapse: collapse; }
@@ -167,7 +172,7 @@
     :root { --gut: 24px; }
     .hero { padding-top: 64px; }
     .hero-body { grid-template-columns: 1fr; gap: 0; margin-top: 48px; }
-    .release { margin-bottom: 64px; }
+    .stores { margin-bottom: 64px; }
     .hero .device { width: 100%; max-width: 340px; margin: 0 auto -110px; }
     .head { grid-template-columns: 1fr; gap: 10px; }
     .tiles, .facts { grid-template-columns: 1fr; }
@@ -228,7 +233,11 @@
               <tr><th scope="row">合計</th><td class="role"></td><td class="qty">418<small>点</small></td></tr>
             </tfoot>
           </table>
-          <p class="release kp"><strong>iPhone・Android</strong>App Store・Google Play で<wbr>公開予定です。<wbr>無料で<wbr>ダウンロードできます。</p>
+          <p class="release kp"><strong>iPhone・Android</strong>無料で<wbr>ダウンロードできます。</p>
+          <div class="stores">
+            <a href="https://apps.apple.com/app/apple-store/id6832907063?pt=128455553&amp;ct=Tanapi%20LP&amp;mt=8" rel="noopener noreferrer"><img class="appstore" src="assets/badges/app-store.svg" alt="App Store からダウンロード"></a>
+            <a href="https://play.google.com/store/apps/details?id=jp.rinro.tanapi" rel="noopener noreferrer"><img class="googleplay" src="assets/badges/google-play.png" alt="Google Play で手に入れよう"></a>
+          </div>
         </div>
         <div class="device"><img src="assets/screens/summary.webp" width="780" height="1695" alt="3人分を合算した集計画面。商品ごとに実数・帳簿数・差が並び、金額合計 ¥53,880"></div>
       </div>
